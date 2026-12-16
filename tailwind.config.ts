@@ -92,10 +92,16 @@ const config: Config = {
   				'50%': {
   					transform: 'translateY(-10px)'
   				}
+  			},
+  			shake: {
+  				'0%, 100%': { transform: 'rotate(0deg)' },
+  				'20%, 60%': { transform: 'rotate(-1.5deg) translateX(-6px)' },
+  				'40%, 80%': { transform: 'rotate(1.5deg) translateX(6px)' }
   			}
   		},
   		animation: {
-  			floatSlow: 'floatSlow 11s ease-in-out infinite'
+  			floatSlow: 'floatSlow 11s ease-in-out infinite',
+  			shake: 'shake 0.6s ease-in-out'
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

@@ -1,4 +1,6 @@
-# Gamer Portfolio (Next.js + Tailwind + shadcn-style components)
+# Hamza Hamal Portfolio
+
+Next.js, TypeScript and Tailwind CSS.
 
 ## Run
 
@@ -6,19 +8,18 @@
 2. `npm run dev`
 3. Open `http://localhost:3000`
 
-## Customize with your resume
+## Update content
 
-Update portfolio content in:
-- `/Users/hamzahamal/Desktop/portfolio/lib/portfolio-data.ts`
+- Profile, employers, projects and case studies: `lib/portfolio-data.ts`
+- Skills and navigation: `components/home/constants.ts`
+- Case-study themes: `app/work/[slug]/case-study.module.css`
+- Project screenshots: `public/work/`
+- Resume download: `public/resume.pdf`
 
-Replace placeholders for:
-- email
-- location
-- projects
-- experience timeline
-- skills
+## Test
 
-Your PDF is available at:
-- `/Users/hamzahamal/Desktop/portfolio/resume.pdf`
-
-The hero "Download Resume" button already points to `/resume.pdf`.
+```bash
+npm run build
+npx next start -p 3118
+node --test tests/portfolio.mjs
+```

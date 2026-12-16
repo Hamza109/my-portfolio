@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export function AboutSection() {
@@ -9,7 +8,7 @@ export function AboutSection() {
 
   useEffect(() => {
     const videoNode = aboutVideoRef.current;
-    if (!videoNode) return;
+    if (!videoNode || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -49,12 +48,8 @@ export function AboutSection() {
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.45, ease: "easeOut" }}
-        className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950/70 via-slate-950/45 to-slate-900/35 backdrop-blur'
+      <div
+        className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950/70 via-slate-950/45 to-slate-900/35 p-6 backdrop-blur md:p-8'
       >
         <div className='pointer-events-none absolute -right-20 top-8 h-60 w-60 rounded-full bg-cyan-400/20 blur-3xl' />
         <div className='pointer-events-none absolute -left-16 bottom-8 h-44 w-44 rounded-full bg-sky-500/10 blur-3xl' />
@@ -107,6 +102,7 @@ export function AboutSection() {
             <video
               ref={aboutVideoRef}
               src='/hamza.mp4'
+              aria-label='Short silent clip of Hamza'
               muted
               loop
               playsInline
@@ -116,7 +112,7 @@ export function AboutSection() {
             />
           </figure>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

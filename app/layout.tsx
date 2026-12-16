@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { portfolioData, siteUrl } from "@/lib/portfolio-data";
 import "./globals.css";
 
-const siteUrl = "https://hamza-hamal.netlify.app";
-const siteTitle = "Hamza Hamal | Software Engineer";
+const { name, role, location, contact } = portfolioData;
+const siteTitle = `${name} | Full Stack Developer`;
 const siteDescription =
-  "Portfolio of Hamza Hamal, a software engineer building scalable web and mobile products with Next.js, React Native, and modern backend systems.";
+  "Portfolio of Hamza Hamal, a full stack developer building mobile apps, web platforms and AI agent tooling. Case studies include WOLFX, Elite Chauffeurs and All-Cures.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -21,12 +22,12 @@ export const metadata: Metadata = {
   category: "technology",
   keywords: [
     "Hamza Hamal",
-    "Software Engineer",
+    "Full Stack Developer",
     "React Native Developer",
     "Next.js Developer",
-    "Full Stack Developer",
+    "AI agent tooling",
     "Portfolio",
-    "Jammu",
+    "Bengaluru",
   ],
   alternates: {
     canonical: "/",
@@ -38,20 +39,11 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     siteName: "Hamza Hamal Portfolio",
-    images: [
-      {
-        url: "/hamza.webp",
-        width: 1200,
-        height: 900,
-        alt: "Hamza Hamal portfolio preview",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/hamza.webp"],
   },
   robots: {
     index: true,
@@ -87,20 +79,17 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Hamza Hamal",
-    jobTitle: "Software Engineer",
+    jobTitle: role,
     url: siteUrl,
-    image: `${siteUrl}/hamza.webp`,
-    email: "mailto:hamalhamza@gmail.com",
-    telephone: "+91-9419114719",
+    image: `${siteUrl}/portrait.jpg`,
+    email: `mailto:${contact.email}`,
+    telephone: contact.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Jammu",
+      addressLocality: location.split(",")[0],
       addressCountry: "IN",
     },
-    sameAs: [
-      "https://github.com/hamza109",
-      "https://linkedin.com/in/hamza-hamal",
-    ],
+    sameAs: [contact.github, contact.linkedin],
   };
 
   return (

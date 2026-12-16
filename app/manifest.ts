@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Hamza Hamal Portfolio",
     short_name: "Hamza Portfolio",
     description:
-      "Professional portfolio of Hamza Hamal, software engineer.",
+      "Professional portfolio of Hamza Hamal, full stack developer.",
     start_url: "/",
     display: "standalone",
     background_color: "#020617",

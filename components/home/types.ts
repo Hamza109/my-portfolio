@@ -1,4 +1,5 @@
 import type { LucideIcon } from "lucide-react";
+import type { portfolioData } from "@/lib/portfolio-data";
 
 export interface NavItem {
   label: string;
@@ -11,59 +12,11 @@ export interface Capability {
   icon: LucideIcon;
 }
 
-export interface StackTech {
+export interface SkillGroup {
   name: string;
-  icon: string;
+  evidence: string;
+  skills: { name: string; icon?: string }[];
 }
 
-export interface FloatingChipLayout {
-  left: number;
-  top: number;
-  driftX: number;
-  driftY: number;
-  duration: number;
-  delay: number;
-}
-
-export interface PortfolioContact {
-  phone: string;
-  email: string;
-  portfolio: string;
-  github: string;
-  linkedin: string;
-}
-
-export interface PortfolioStat {
-  label: string;
-  value: string;
-}
-
-export interface PortfolioProject {
-  title: string;
-  summary: string;
-  stack: string[];
-  outcome: string;
-}
-
-export interface PortfolioExperience {
-  title: string;
-  company: string;
-  period: string;
-  points: string[];
-}
-
-export interface PortfolioData {
-  name: string;
-  tagline: string;
-  location: string;
-  availability: string;
-  intro: string;
-  cta: {
-    primary: { label: string; href: string };
-    secondary: { label: string; href: string };
-  };
-  stats: PortfolioStat[];
-  projects: PortfolioProject[];
-  experience: PortfolioExperience[];
-  contact: PortfolioContact;
-}
+export type PortfolioData = typeof portfolioData;
+export type PortfolioContact = PortfolioData["contact"];
