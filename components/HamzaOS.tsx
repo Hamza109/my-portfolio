@@ -146,7 +146,7 @@ export default function HamzaOS() {
         <div className="grid gap-3 sm:grid-cols-2">
           {filtered.map((p) => (
             <article key={p.name} className="proj">
-              <h3>{p.name}</h3>
+              <h3><a href={`/work/${p.slug}`} style={{color:"inherit",textDecoration:"none"}}>{p.name}</a></h3>
               <p className="kind">{p.tagline}</p>
               <p className="desc">{p.description}</p>
               {p.highlight && <p className="mt-2 text-sm font-medium text-white">⚡ {p.highlight}</p>}
@@ -155,11 +155,14 @@ export default function HamzaOS() {
                   <span key={s} className="tag">{s}</span>
                 ))}
               </div>
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noreferrer" className="proj-link">
-                  Visit live site ↗
-                </a>
-              )}
+              <div className="mt-3 flex flex-wrap gap-3">
+                <a href={`/work/${p.slug}`} className="proj-link">Read case study →</a>
+                {p.link && (
+                  <a href={p.link} target="_blank" rel="noreferrer" className="proj-link">
+                    Visit live site ↗
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>

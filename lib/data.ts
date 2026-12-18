@@ -20,6 +20,7 @@ export const profile = {
 export type ProjectCategory = "Mobile" | "Web" | "AI";
 
 export interface Project {
+  slug: string;
   name: string;
   tagline: string;
   description: string;
@@ -31,6 +32,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "tokenomics",
     name: "Tokenomics Platform",
     tagline: "Token optimization for AI coding agents (TCS)",
     description:
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     highlight: "60–80% fewer searches, up to 18% fewer tokens",
   },
   {
+    slug: "wolfx",
     name: "WOLFX",
     tagline: "Full-stack e-commerce platform",
     description:
@@ -50,6 +53,7 @@ export const projects: Project[] = [
     highlight: "784 assets migrated to Cloudflare R2",
   },
   {
+    slug: "e-nyaya-sarthi",
     name: "E-Nyaya Sarthi",
     tagline: "AI-based legal services platform",
     description:
@@ -59,6 +63,7 @@ export const projects: Project[] = [
     highlight: ">85% RAG accuracy, sub-3s responses",
   },
   {
+    slug: "counsel-fees",
     name: "Counsel Fee Management System",
     tagline: "Role-based administration platform",
     description:
@@ -68,6 +73,7 @@ export const projects: Project[] = [
     highlight: "~80% faster bill processing",
   },
   {
+    slug: "elite-chauffeurs",
     name: "Elite Chauffeurs",
     tagline: "Full-stack booking platform",
     description:
@@ -78,6 +84,7 @@ export const projects: Project[] = [
     highlight: "Stripe payments + pricing engine",
   },
   {
+    slug: "inrdeals",
     name: "INRDeals",
     tagline: "Rewards-based e-commerce app",
     description:
@@ -87,6 +94,7 @@ export const projects: Project[] = [
     highlight: "Automated UPI cashback payouts",
   },
   {
+    slug: "all-cures",
     name: "All-Cures",
     tagline: "Healthcare app (Android & iOS)",
     description:
@@ -96,6 +104,7 @@ export const projects: Project[] = [
     highlight: "~35% faster app load time",
   },
   {
+    slug: "college-dwarka",
     name: "College Dwarka",
     tagline: "Career guidance & lead management platform",
     description:
