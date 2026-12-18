@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { type: "article", url: `/work/${project.slug}`, title, description: project.summary, images: project.images?.[0] ? [project.images[0].src] : ["/hamza.webp"] },
-    twitter: { card: "summary_large_image", title, description: project.summary, images: project.images?.[0] ? [project.images[0].src] : ["/hamza.webp"] },
+    openGraph: { type: "article", url: `/work/${project.slug}`, title, description: project.summary, images: project.images?.[0] ? [project.images[0].src] : ["/og-image.png"] },
+    twitter: { card: "summary_large_image", title, description: project.summary, images: project.images?.[0] ? [project.images[0].src] : ["/og-image.png"] },
   };
 }
 
