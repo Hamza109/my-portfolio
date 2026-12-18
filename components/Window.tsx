@@ -45,7 +45,7 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
     <section
       aria-label={win.title}
       onPointerDown={() => onFocus(win.id)}
-      className="os-window"
+      className={`os-window win-${win.id}${win.maximized ? " is-maximized" : ""}`}
       style={
         win.maximized
           ? { left: 10, top: 54, width: "calc(100% - 20px)", height: "calc(100dvh - 44px - 92px)", zIndex: win.z }

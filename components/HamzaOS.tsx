@@ -106,13 +106,13 @@ export default function HamzaOS() {
 
   const content: Record<string, React.ReactNode> = {
     about: (
-      <div className="space-y-4">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <div className="flex shrink-0 gap-3">
-            <Image src="/hamza.webp" alt="Portrait of Hamza Hamal" width={160} height={240} priority className="h-44 w-28 rounded-2xl object-cover sm:h-52 sm:w-36" />
-            <video src="/hamza.mp4" poster="/hamza-poster.webp" muted loop playsInline autoPlay={!reducedMotion} preload="metadata" aria-label="Short video of Hamza Hamal" className="hidden h-44 w-28 rounded-2xl object-cover sm:block sm:h-52 sm:w-36" />
+      <div className="about-content space-y-4">
+        <div className="about-top flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="about-media flex shrink-0 gap-3">
+            <Image src="/hamza.webp" alt="Portrait of Hamza Hamal" width={160} height={240} priority className="about-portrait h-44 w-28 rounded-2xl object-cover sm:h-52 sm:w-36" />
+            <video src="/hamza.mp4" poster="/hamza-poster.webp" muted loop playsInline autoPlay={!reducedMotion} preload="metadata" aria-label="Short video of Hamza Hamal" className="about-video hidden h-44 w-28 rounded-2xl object-cover sm:block sm:h-52 sm:w-36" />
           </div>
-          <div className="min-w-0">
+          <div className="about-intro min-w-0">
             <p className="kicker">● {profile.availability} · {profile.location}</p>
             <h1 className="hero-name">Hamza<span className="thin">Hamal</span></h1>
             <p className="role">{profile.role}</p>
@@ -120,14 +120,14 @@ export default function HamzaOS() {
             <video src="/hamza.mp4" poster="/hamza-poster.webp" muted loop playsInline autoPlay={!reducedMotion} preload="none" controls aria-label="Short video of Hamza Hamal" className="mt-3 h-44 w-28 rounded-2xl object-cover sm:hidden" />
           </div>
         </div>
-        <p className="lede">{profile.summary}</p>
+        <p className="lede about-summary">{profile.summary}</p>
         <div className="metrics">
           {profile.metrics.map((m) => (
             <div key={m.label} className="metric"><b>{m.value}</b><p>{m.label}</p>
             </div>
           ))}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="about-actions flex flex-wrap gap-2">
           <button onClick={() => openApp("projects")} className="os-btn-primary">View selected work</button>
           <button onClick={() => openApp("contact")} className="os-btn">Contact me</button>
           <button onClick={() => openApp("terminal")} className="os-btn font-mono">$ hire</button>
@@ -135,7 +135,7 @@ export default function HamzaOS() {
       </div>
     ),
     projects: (
-      <div className="space-y-4"><p className="kicker">01 / Selected work</p><h2 className="win-h">Projects<span className="accent">.</span></h2>
+      <div className="projects-content space-y-4"><p className="kicker">01 / Selected work</p><h2 className="win-h">Projects<span className="accent">.</span></h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {(["All", "Mobile", "Web", "AI"] as const).map((f) => (
             <button key={f} onClick={() => setFilter(f)} className={filter === f ? "os-chip-active" : "os-chip"}>
@@ -143,7 +143,7 @@ export default function HamzaOS() {
             </button>
           ))}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="projects-grid grid gap-3 sm:grid-cols-2">
           {filtered.map((p) => (
             <article key={p.name} className="proj">
               <h3><a href={`/work/${p.slug}`} style={{color:"inherit",textDecoration:"none"}}>{p.name}</a></h3>
@@ -169,7 +169,7 @@ export default function HamzaOS() {
       </div>
     ),
     experience: (
-      <div><p className="kicker">03 / Experience</p><h2 className="win-h">Where I&apos;ve <span className="accent">shipped</span></h2>
+      <div className="experience-content"><p className="kicker">03 / Experience</p><h2 className="win-h">Where I&apos;ve <span className="accent">shipped</span></h2>
         {experience.map((e) => (
           <article key={e.company} className="job">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -189,7 +189,7 @@ export default function HamzaOS() {
       </div>
     ),
     skills: (
-      <div className="space-y-4"><p className="kicker">02 / Skills</p><h2 className="win-h">Stack<span className="accent">.</span></h2>
+      <div className="skills-content space-y-4"><p className="kicker">02 / Skills</p><h2 className="win-h">Stack<span className="accent">.</span></h2>
         {skills.map((s) => (
           <div key={s.group} className="skill-group">
             <h3>{s.group}</h3>
@@ -204,7 +204,7 @@ export default function HamzaOS() {
     ),
     terminal: <Terminal openApp={openApp} />,
     contact: (
-      <div className="space-y-4">
+      <div className="contact-content space-y-4">
         <p className="kicker">04 / Contact</p><h2 className="win-h">Let&apos;s build <span className="accent">something.</span></h2>
         <p className="lede">{profile.availability}. Based in {profile.location}.</p>
         <div className="space-y-2 text-[15px]">
