@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hamza-hamal.vercel.app"),
+  alternates: { canonical: "/" },
   icons: { icon: "/hamza-logo.png", apple: "/hamza-logo.png" },
   title: "Hamza Hamal — Full Stack Developer | AI Agents & Tooling",
   description:
@@ -11,6 +13,12 @@ export const metadata: Metadata = {
     description: "A desktop-OS portfolio. Boot HamzaOS and explore projects, experience and skills.",
     type: "website",
     images: [{ url: "/hamza.webp", alt: "Portrait of Hamza Hamal" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hamza Hamal — Full Stack Developer | AI Agents & Tooling",
+    description: "A desktop-OS portfolio. Boot HamzaOS and explore projects, experience and skills.",
+    images: ["/hamza.webp"],
   },
 };
 
