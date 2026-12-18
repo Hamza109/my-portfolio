@@ -6,6 +6,14 @@ import Window, { WindowState } from "./Window";
 import Terminal from "./Terminal";
 import { education, experience, profile, projects, skills, ProjectCategory } from "@/lib/data";
 
+const ICONS: Record<string, React.ReactNode> = {
+  about: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>,
+  projects: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>,
+  experience: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>,
+  skills: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg>,
+  terminal: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>,
+  contact: <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>,
+};
 const APPS = [
   { id: "about", title: "About", icon: "👋" },
   { id: "projects", title: "Projects", icon: "🗂️" },
@@ -105,19 +113,17 @@ export default function HamzaOS() {
             <video src="/hamza.mp4" poster="/hamza-poster.webp" muted loop playsInline autoPlay={!reducedMotion} preload="metadata" aria-label="Short video of Hamza Hamal" className="hidden h-44 w-28 rounded-2xl object-cover sm:block sm:h-52 sm:w-36" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-medium text-emerald-300">● {profile.availability}</p>
-            <h1 className="mt-1 text-4xl font-bold tracking-tight text-white">{profile.name}</h1>
-            <p className="mt-1 text-lg text-white/80">{profile.role}</p>
-            <p className="text-sm text-white/50">{profile.location}</p>
+            <p className="kicker">● {profile.availability} · {profile.location}</p>
+            <h1 className="hero-name">Hamza<span className="thin">Hamal</span></h1>
+            <p className="role">{profile.role}</p>
+            
             <video src="/hamza.mp4" poster="/hamza-poster.webp" muted loop playsInline autoPlay={!reducedMotion} preload="none" controls aria-label="Short video of Hamza Hamal" className="mt-3 h-44 w-28 rounded-2xl object-cover sm:hidden" />
           </div>
         </div>
-        <p className="leading-relaxed text-white/75">{profile.summary}</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <p className="lede">{profile.summary}</p>
+        <div className="metrics">
           {profile.metrics.map((m) => (
-            <div key={m.label} className="rounded-xl bg-white/5 p-3 text-center">
-              <div className="text-2xl font-bold text-white">{m.value}</div>
-              <div className="mt-1 text-[11px] leading-tight text-white/55">{m.label}</div>
+            <div key={m.label} className="metric"><b>{m.value}</b><p>{m.label}</p>
             </div>
           ))}
         </div>
@@ -129,7 +135,7 @@ export default function HamzaOS() {
       </div>
     ),
     projects: (
-      <div className="space-y-4">
+      <div className="space-y-4"><p className="kicker">01 / Selected work</p><h2 className="win-h">Projects<span className="accent">.</span></h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {(["All", "Mobile", "Web", "AI"] as const).map((f) => (
             <button key={f} onClick={() => setFilter(f)} className={filter === f ? "os-chip-active" : "os-chip"}>
@@ -139,18 +145,18 @@ export default function HamzaOS() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {filtered.map((p) => (
-            <article key={p.name} className="rounded-xl bg-white/5 p-4">
-              <h3 className="font-semibold text-white">{p.name}</h3>
-              <p className="text-sm text-emerald-300">{p.tagline}</p>
-              <p className="mt-2 text-sm leading-relaxed text-white/70">{p.description}</p>
+            <article key={p.name} className="proj">
+              <h3>{p.name}</h3>
+              <p className="kind">{p.tagline}</p>
+              <p className="desc">{p.description}</p>
               {p.highlight && <p className="mt-2 text-sm font-medium text-white">⚡ {p.highlight}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {p.stack.map((s) => (
-                  <span key={s} className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] text-white/75">{s}</span>
+                  <span key={s} className="tag">{s}</span>
                 ))}
               </div>
               {p.link && (
-                <a href={p.link} target="_blank" rel="noreferrer" className="mt-3 inline-block text-sm font-medium text-sky-300 hover:underline">
+                <a href={p.link} target="_blank" rel="noreferrer" className="proj-link">
                   Visit live site ↗
                 </a>
               )}
@@ -160,33 +166,33 @@ export default function HamzaOS() {
       </div>
     ),
     experience: (
-      <div className="space-y-5">
+      <div><p className="kicker">03 / Experience</p><h2 className="win-h">Where I&apos;ve <span className="accent">shipped</span></h2>
         {experience.map((e) => (
-          <article key={e.company}>
+          <article key={e.company} className="job">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-semibold text-white">{e.company}</h3>
-              <span className="text-xs text-white/50">{e.period}</span>
+              <h3>{e.company}</h3>
+              <span className="when">{e.period}</span>
             </div>
-            <p className="text-sm text-emerald-300">{e.role} · {e.location}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-white/72">
+            <p className="title">{e.role} · {e.location}</p>
+            <ul>
               {e.points.map((pt) => <li key={pt}>{pt}</li>)}
             </ul>
           </article>
         ))}
-        <article className="border-t border-white/10 pt-4">
+        <article className="edu">
           <h3 className="font-semibold text-white">{education.school}</h3>
           <p className="text-sm text-white/70">{education.degree} · {education.location} · {education.period}</p>
         </article>
       </div>
     ),
     skills: (
-      <div className="space-y-4">
+      <div className="space-y-4"><p className="kicker">02 / Skills</p><h2 className="win-h">Stack<span className="accent">.</span></h2>
         {skills.map((s) => (
-          <div key={s.group}>
-            <h3 className="text-sm font-semibold tracking-wide text-white/85 uppercase">{s.group}</h3>
+          <div key={s.group} className="skill-group">
+            <h3>{s.group}</h3>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {s.items.map((i) => (
-                <span key={i} className="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/80">{i}</span>
+                <span key={i} className="tag">{i}</span>
               ))}
             </div>
           </div>
@@ -196,8 +202,8 @@ export default function HamzaOS() {
     terminal: <Terminal openApp={openApp} />,
     contact: (
       <div className="space-y-4">
-        <h2 className="text-2xl font-bold text-white">Let&apos;s build something.</h2>
-        <p className="text-white/72">{profile.availability}. Based in {profile.location}.</p>
+        <p className="kicker">04 / Contact</p><h2 className="win-h">Let&apos;s build <span className="accent">something.</span></h2>
+        <p className="lede">{profile.availability}. Based in {profile.location}.</p>
         <div className="space-y-2 text-[15px]">
           <button onClick={copyEmail} className="os-btn w-full justify-between">
             <span>✉️ {profile.email}</span><span className="text-white/50">{copied ? "Copied!" : "Copy"}</span>
@@ -212,15 +218,12 @@ export default function HamzaOS() {
 
   if (!booted) {
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center bg-black px-6 font-mono text-green-300">
-        <Image src="/hamza-logo.png" alt="Hamza Hamal logo" width={96} height={96} priority className="mb-8 h-24 w-24 object-contain" />
-        <div className="w-full max-w-lg space-y-1.5 text-sm sm:text-base" aria-live="polite">
-          {BOOT_LINES.slice(0, bootStep).map((l) => <p key={l}>{l}</p>)}
-          <p className="animate-pulse">▊</p>
-        </div>
-        <button onClick={() => setBooted(true)} className="mt-10 rounded-full border border-green-500/50 px-5 py-2 text-sm text-green-200 hover:bg-green-500/10">
-          Skip boot →
-        </button>
+      <main id="boot">
+        <div className="boot-mark"><Image src="/hamza-logo.png" alt="Hamza Hamal logo" width={84} height={84} priority className="h-full w-full object-contain" /></div>
+        <div className="boot-name">Hamza<span>OS</span></div>
+        <div className="boot-bar"><i style={{ width: `${Math.min(100, (bootStep / BOOT_LINES.length) * 100)}%` }} /></div>
+        <div className="boot-log" aria-live="polite">{BOOT_LINES[Math.max(0, bootStep - 1)] ?? "Booting…"}</div>
+        <button id="bootSkip" onClick={() => setBooted(true)}>Skip boot →</button>
       </main>
     );
   }
@@ -230,25 +233,22 @@ export default function HamzaOS() {
       {/* Menu bar */}
       <header className="os-menubar">
         <div className="flex items-center gap-4">
-          <span className="flex items-center gap-2 font-bold text-white"><Image src="/hamza-logo.webp" alt="Hamza Hamal logo" width={24} height={24} className="h-6 w-6 rounded-md object-contain" /> HamzaOS</span>
+          <span className="os flex items-center gap-2"><Image src="/hamza-logo.webp" alt="Hamza Hamal logo" width={24} height={24} className="h-6 w-6 rounded-md object-contain" /> Hamza<span>OS</span></span>
           {APPS.map((a) => (
-            <button key={a.id} onClick={() => openApp(a.id)} className="hidden text-white/75 hover:text-white sm:block">
+            <button key={a.id} onClick={() => openApp(a.id)} className="menu-btn">
               {a.title}
             </button>
           ))}
         </div>
-        <div className="flex items-center gap-3 text-white/75">
-          <span className="hidden text-emerald-300 md:inline">● {profile.availability}</span>
-          <time suppressHydrationWarning>{clock}</time>
+        <div className="ml-auto flex items-center gap-3"><span className="avail"><span className="dot" /><span className="avail-text">{profile.availability}</span></span><time className="clock" suppressHydrationWarning>{clock}</time>
         </div>
       </header>
 
       {/* Desktop icons (desktop only) */}
-      <nav aria-label="Desktop icons" className="absolute top-14 right-4 hidden flex-col gap-4 md:flex">
+      <div className="wallpaper-name" aria-hidden="true">Hamza<br />Hamal</div><aside className="widget" aria-hidden="true"><div className="w-time">{clock.split(",").slice(-1)[0]?.trim() || "—"}</div><div className="w-date">{clock}</div><div className="w-row"><span>Location</span><b>{profile.location}</b></div><div className="w-row"><span>Status</span><b>Open to work</b></div></aside><nav aria-label="Desktop icons" className="icons">
         {APPS.map((a) => (
-          <button key={a.id} onClick={() => openApp(a.id)} className="os-desktop-icon">
-            <span className="text-3xl">{a.icon}</span>
-            <span className="text-[11px] text-white drop-shadow">{a.title}.app</span>
+          <button key={a.id} onClick={() => openApp(a.id)} className="dicon">
+            <span className={`tile tile-${a.id}`}>{ICONS[a.id]}</span><span>{a.title}</span>
           </button>
         ))}
       </nav>
@@ -276,9 +276,8 @@ export default function HamzaOS() {
         {APPS.map((a) => {
           const w = windows.find((x) => x.id === a.id);
           return (
-            <button key={a.id} onClick={() => openApp(a.id)} className="os-dock-item" title={a.title} aria-label={`Open ${a.title}`}>
-              <span className="text-2xl sm:text-3xl">{a.icon}</span>
-              <span className={`h-1 w-1 rounded-full ${w?.open ? "bg-white" : "bg-transparent"}`} />
+            <button key={a.id} onClick={() => openApp(a.id)} className={`dock-item ${w?.open && !w?.minimized ? "running" : ""}`} title={a.title} aria-label={`Open ${a.title}`}>
+              <span className="tip">{a.title}</span><span className={`tile tile-${a.id}`}>{ICONS[a.id]}</span><span className="run" />
             </button>
           );
         })}

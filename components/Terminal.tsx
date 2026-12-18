@@ -88,16 +88,16 @@ export default function Terminal({ openApp }: { openApp: (id: string) => void })
   };
 
   return (
-    <div className="flex h-full min-h-[320px] flex-col bg-black/90 font-mono text-[13px] leading-relaxed text-green-300">
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 whitespace-pre-wrap">
+    <div className="term-wrap flex h-full min-h-[320px] flex-col">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto p-[18px_20px_22px] whitespace-pre-wrap">
         {lines.map((l, i) => (
           <div key={i}>{l || "\u00a0"}</div>
         ))}
         <div className="flex items-center gap-2">
-          <span className="text-green-400">hamza@hamzaos:~$</span>
+          <span style={{color:"var(--green)",fontWeight:600}}>hamza@hamzaos:~$</span>
           <input
             aria-label="Terminal input"
-            className="flex-1 bg-transparent text-green-100 caret-green-300 outline-none"
+            className="flex-1 bg-transparent outline-none" style={{color:"var(--ink)",caretColor:"var(--accent)"}}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {

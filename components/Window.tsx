@@ -37,7 +37,7 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
   };
   const onDrag = (e: React.PointerEvent) => {
     if (!drag.current) return;
-    onMove(win.id, Math.max(0, e.clientX - drag.current.dx), Math.max(36, e.clientY - drag.current.dy));
+    onMove(win.id, Math.max(0, e.clientX - drag.current.dx), Math.max(44, e.clientY - drag.current.dy));
   };
   const endDrag = () => (drag.current = null);
 
@@ -48,7 +48,7 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
       className="os-window"
       style={
         win.maximized
-          ? { left: 0, top: 36, width: "100%", height: "calc(100dvh - 36px - 84px)", zIndex: win.z }
+          ? { left: 10, top: 54, width: "calc(100% - 20px)", height: "calc(100dvh - 44px - 92px)", zIndex: win.z }
           : { left: win.x, top: win.y, width: win.width, zIndex: win.z }
       }
     >
@@ -59,14 +59,12 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
         onPointerUp={endDrag}
         onDoubleClick={() => onMaximize(win.id)}
       >
-        <div className="flex items-center gap-2">
+        <div className="lights">
           <button aria-label={`Close ${win.title}`} className="os-dot bg-[#ff5f57]" onClick={() => onClose(win.id)} />
           <button aria-label={`Minimize ${win.title}`} className="os-dot bg-[#febc2e]" onClick={() => onMinimize(win.id)} />
           <button aria-label={`Maximize ${win.title}`} className="os-dot bg-[#28c840]" onClick={() => onMaximize(win.id)} />
         </div>
-        <span className="text-sm font-medium text-white/85">
-          {win.icon} {win.title}
-        </span>
+        <span className="win-title">{win.title}</span>
         <span className="w-14" />
       </header>
       <div className="os-window-body">{children}</div>
