@@ -37,7 +37,7 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
   };
   const onDrag = (e: React.PointerEvent) => {
     if (!drag.current) return;
-    onMove(win.id, Math.max(0, e.clientX - drag.current.dx), Math.max(44, e.clientY - drag.current.dy));
+    onMove(win.id, Math.max(0, e.clientX - drag.current.dx), Math.max(84, e.clientY - drag.current.dy));
   };
   const endDrag = () => (drag.current = null);
 
@@ -48,7 +48,7 @@ export default function Window({ win, onClose, onMinimize, onMaximize, onFocus, 
       className={`os-window win-${win.id}${win.maximized ? " is-maximized" : ""}`}
       style={
         win.maximized
-          ? { left: 10, top: 54, width: "calc(100% - 20px)", height: "calc(100dvh - 44px - 92px)", zIndex: win.z }
+          ? { left: 16, top: 84, width: "calc(100% - 32px)", height: "calc(100dvh - 84px - 92px)", zIndex: win.z }
           : { left: win.x, top: win.y, width: win.width, zIndex: win.z }
       }
     >

@@ -24,8 +24,8 @@ const APPS = [
 ];
 
 const initialWindows = (): WindowState[] => [
-  { id: "about", title: "About — Hamza Hamal", icon: "👋", open: true, minimized: false, maximized: false, x: 90, y: 70, width: 560, z: 3 },
-  { id: "projects", title: "Projects", icon: "🗂️", open: true, minimized: false, maximized: false, x: 620, y: 110, width: 640, z: 2 },
+  { id: "about", title: "About — Hamza Hamal", icon: "👋", open: true, minimized: false, maximized: false, x: 90, y: 104, width: 560, z: 3 },
+  { id: "projects", title: "Projects", icon: "🗂️", open: true, minimized: false, maximized: false, x: 620, y: 140, width: 640, z: 2 },
   { id: "experience", title: "Experience", icon: "💼", open: false, minimized: false, maximized: false, x: 160, y: 90, width: 600, z: 1 },
   { id: "skills", title: "Skills", icon: "🛠️", open: false, minimized: false, maximized: false, x: 220, y: 100, width: 580, z: 1 },
   { id: "terminal", title: "Terminal", icon: "⌨️", open: false, minimized: false, maximized: false, x: 300, y: 130, width: 620, z: 1 },
