@@ -129,6 +129,10 @@ export default function HamzaOS() {
         </div>
         <div className="about-actions flex flex-wrap gap-2">
           <button onClick={() => openApp("projects")} className="os-btn-primary">View selected work</button>
+          <a href="/Hamza-Hamal-Resume.pdf" download="Hamza-Hamal-Resume.pdf" className="os-btn" aria-label="Download Hamza Hamal resume as PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Download Resume
+          </a>
           <button onClick={() => openApp("contact")} className="os-btn">Contact me</button>
           <button onClick={() => openApp("terminal")} className="os-btn font-mono">$ hire</button>
         </div>
@@ -214,6 +218,10 @@ export default function HamzaOS() {
           <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="os-btn w-full">📞 {profile.phone}</a>
           <a href={profile.github} target="_blank" rel="noreferrer" className="os-btn w-full">🐙 GitHub — Hamza109 ↗</a>
           <a href={profile.linkedin} target="_blank" rel="noreferrer" className="os-btn w-full">💼 LinkedIn — hamza-hamal ↗</a>
+          <a href="/Hamza-Hamal-Resume.pdf" download="Hamza-Hamal-Resume.pdf" className="os-btn-primary w-full justify-center" aria-label="Download Hamza Hamal resume as PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+            Download Resume (PDF)
+          </a>
         </div>
       </div>
     ),

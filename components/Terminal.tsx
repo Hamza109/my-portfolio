@@ -11,6 +11,7 @@ const HELP = [
   "  experience  work history",
   "  contact     email / GitHub / LinkedIn",
   "  hire        availability",
+  "  resume      download resume (PDF)",
   "  wolfx       about WOLFX",
   "  open <app>  open a window (about, projects, experience, skills, contact)",
   "  ls          list apps",
@@ -53,6 +54,15 @@ export default function Terminal({ openApp }: { openApp: (id: string) => void })
         return [`  Email:    ${profile.email}`, `  GitHub:   ${profile.github}`, `  LinkedIn: ${profile.linkedin}`];
       case "hire":
         return [`Availability confirmed: ${profile.availability}.`, `Email ${profile.email} to start a conversation.`];
+      case "resume": {
+        const a = document.createElement("a");
+        a.href = "/Hamza-Hamal-Resume.pdf";
+        a.download = "Hamza-Hamal-Resume.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return ["Downloading Hamza-Hamal-Resume.pdf…"];
+      }
       case "wolfx":
         return ["WOLFX — full-stack e-commerce platform (Next.js, NestJS, Prisma, Cloudflare R2).", "Live at https://wolfx.in"];
       case "ls":
